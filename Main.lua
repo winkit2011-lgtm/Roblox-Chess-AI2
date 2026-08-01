@@ -1,51 +1,94 @@
 -- Main.lua
--- 国际象棋 AI 系统启动入口
+-- 国际象棋 AI 系统启动
 
-print("======================")
+
+print("========================")
 print(" 国际象棋 AI 系统启动 ")
-print("======================")
+print("========================")
 
 
--- 加载配置
 
 local Config = require("EngineConfig")
 
+local UI = require("ChessUI")
 
-local settings = Config.Get()
+local Engine = require("ChessEngine")
 
-
-print("AI等级:", settings.Level)
-print("思考时间:", settings.ThinkTime, "秒")
-print("模式:", settings.Mode)
-
-
--- 系统状态
-
-local System = {}
-
-System.Config = Config
+local Controller = require("MoveController")
 
 
 
-function System.Start()
-
-	print("----------------------")
-	print("Chess AI Ready")
-	print("----------------------")
+print("模块加载完成")
 
 
-	local setting = Config.Get()
+
+-- 显示当前设置
+
+UI.Show()
 
 
-	print("当前AI等级:", setting.Level)
-	print("当前模式:", setting.Mode)
+
+-- 系统对象
+
+local ChessSystem = {}
+
+
+
+ChessSystem.Config = Config
+
+ChessSystem.UI = UI
+
+ChessSystem.Engine = Engine
+
+ChessSystem.Controller = Controller
+
+
+
+
+
+-- 开始分析棋局
+
+function ChessSystem.Analyze(board)
+
+
+	print("AI正在分析...")
+
+
+	local move =
+		Engine.GetBestMove(board)
+
+
+
+	if move then
+
+
+		print(
+			"最佳走法:",
+			move.from[1],
+			move.from[2],
+			"->",
+			move.to[1],
+			move.to[2]
+		)
+
+
+		return move
+
+
+	else
+
+		print("没有找到走法")
+
+	end
 
 
 end
 
 
 
-System.Start()
+
+print("Chess AI Ready")
 
 
-return System
+
+return ChessSystem
